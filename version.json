@@ -1,8 +1,8 @@
 {
-  "versionCode": 115,
-  "versionName": "1.15",
-  "apkUrl": "https://aka.doubaocdn.com/s/4TsHDiF45Y",
+  "versionCode": 116,
+  "versionName": "1.16",
+  "apkUrl": "https://aka.doubaocdn.com/s/hAORyTlNjJ",
   "size": 70527,
-  "notes": "1. 重做启动动画：先出绿色圆标，再出白色盾牌，最后在盾牌上画出对勾，合成应用图标\n2. 公告读取线上数据库，发布后各设备同步\n3. 有新版本自动下载到临时文件再提示安装\n4. 安装后重新打开弹「更新完成」与当前版本号",
+  "notes": "1. 检查更新改为多镜像并行查询，取版本号最高的那份，不再被某个镜像的旧缓存拖住\n2. 镜像排序调整，把不稳定的移到后面\n3. 启动动画：绿圆 → 盾牌 → 对勾\n4. 公告读取线上数据库",
   "publishedAt": "2026-11-29"
 }
