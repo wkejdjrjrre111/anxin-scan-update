@@ -1,8 +1,8 @@
 {
   "versionCode": 111,
   "versionName": "1.11",
-  "apkUrl": "https://aka.doubaocdn.com/s/P7iGK6rCyk",
+  "apkUrl": "https://aka.doubaocdn.com/s/86B1Dp3ROZ",
   "size": 58239,
-  "notes": "1. 新增「完整扫描」：真正解开安装包内部的所有文件（dex / so / jar / assets），单个应用最多读 14MB\n2. 新增底部导航栏：主页 / 设置\n3. 新增「关于我们」：显示应用图标、版本号与制作时间\n4. 新增「检查更新」：先读本机版本号，再对比线上更高的版本",
+  "notes": "1. 修复检查更新连不上（换用国内可达的镜像地址，并校验下载内容是否为 APK）\n2. 新增「完整扫描」：真正解开安装包内部的所有文件（dex / so / jar / assets），单个应用最多读 14MB\n3. 新增底部导航栏：主页 / 设置，设置内含「关于我们」「检查更新」\n4. 新增「关于我们」：显示应用图标、版本号与制作时间",
   "publishedAt": "2026-11-29"
 }
