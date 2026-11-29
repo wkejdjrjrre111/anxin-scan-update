@@ -1,8 +1,8 @@
 {
-  "versionCode": 111,
-  "versionName": "1.11",
-  "apkUrl": "https://aka.doubaocdn.com/s/Of4vzELU1B",
-  "size": 58239,
-  "notes": "1. 修复检查更新连不上：改用国内可达的 GitHub 镜像，并校验下载内容是否为 APK\n2. 新增「完整扫描」：真正解开安装包内部的所有文件（dex / so / jar / assets），单个应用最多读 14MB\n3. 新增底部导航栏：主页 / 设置，设置内含「关于我们」「检查更新」\n4. 新增「关于我们」：显示应用图标、版本号与制作时间",
+  "versionCode": 113,
+  "versionName": "1.13",
+  "apkUrl": "https://aka.doubaocdn.com/s/AFfzSUSGp0",
+  "size": 66431,
+  "notes": "1. 新增「自定义扫描」：勾选要查的应用，只扫这几个\n2. 新增「公告」栏目：从线上 https 拉取最新公告，管理员密码发布\n3. 底部导航升级为主页 / 公告 / 设置\n4. 检查更新继续走国内可达镜像，并校验下载内容",
   "publishedAt": "2026-11-29"
 }
