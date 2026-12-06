@@ -1,10 +1,10 @@
 {
-  "versionCode": 119,
-  "versionName": "1.19Beta1",
-  "apkUrl": "https://aka.doubaocdn.com/s/cfASUKocW7",
-  "size": 103295,
-  "sha256": "63DD71508A5BB5CE942EEEC287486FEE9ADEC8CB9EAD9AD16AB72EECD8E3B456",
+  "versionCode": 120,
+  "versionName": "1.19Beta2",
+  "apkUrl": "https://aka.doubaocdn.com/s/TvBF2raQEP",
+  "size": 103365,
+  "sha256": "B1717FB9580206041EF8EE261A32BA61EC64CFE0E3FDA4E6134A050211AF6C34",
   "channel": "beta",
-  "buildTime": "2026-12-06 09:24",
-  "notes": "测试版 1.19Beta1：一次上齐四组新能力。\n1. 云查杀：扫描时对每个安装包算整包 SHA-256，和云端哈希库比对，分级加权；只查不传，云端库 24 小时缓存，拉不到就静默退回纯本地查杀。\n2. 漏洞检测：系统补丁级别（对应 CVE-2024-0044 / 43047 / 43093）+ 系统 WebView / Chrome 版本基线 + 应用内嵌框架识别，新增「漏洞提醒」页；首页有红字提醒。\n3. 沙箱与行为：检测到 root 才启用沙箱，可把可疑应用移入隔离区并冻结（pm disable-user），随时解冻；任何应用都能做静态预演（高危权限、暴露组件、安装包结构）。行为页记录安装 / 卸载 / 版本更新 / 签名变化，并列出敏感权限被谁持有。\n4. 后台与权限：无障碍服务会判断本应用是否在后台，发「小提示：在后台也能查杀」（一天一次），后台扫完发「查杀完成 ✅」；四项权限任意一项被关会立刻回到接取页，扫描中丢失关键权限会暂停，接回后自动续跑。\n5. 界面按屏幕尺寸缩放，宽屏自动居中成单列。"
+  "buildTime": "2026-12-06 10:12",
+  "notes": "测试版 1.19Beta2：沙箱新增「ADB 特权服务」。\n1. 沙箱与行为页新增「启动 ADB 特权服务」：用一条 ADB 命令把本应用设为设备所有者（adb shell dpm set-device-owner com.antivirus.guard/.GuardAdmin），不需要 root。\n2. 开通后隔离应用改用 setApplicationHidden：被隔离的应用从桌面隐藏、无法启动，随时在隔离区里恢复。\n3. 已启动时显示当前通道（ADB 特权 / root），可一键解除特权模式，解除时自动恢复全部被隐藏的应用。\n4. root 与 ADB 两条通道并存，优先走 ADB（不用 su 授权）。\n其余保持 1.19Beta1：云查杀、漏洞检测、后台通知、权限失效暂停、屏幕自适应。"
 }
