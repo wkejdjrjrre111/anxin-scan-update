@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "version": 1,
+  "updatedAt": "2026-12-06",
+  "rules": [
+    {
+      "id": "WV-BASE-100",
+      "type": "component",
+      "pkg": "com.google.android.webview",
+      "versionBelow": "100.0.4896.0",
+      "severity": 2,
+      "title": "系统 WebView 版本过旧",
+      "advice": "在应用商店更新「Android System WebView」。"
+    },
+    {
+      "id": "CHROME-BASE-100",
+      "type": "component",
+      "pkg": "com.android.chrome",
+      "versionBelow": "100.0.4896.0",
+      "severity": 2,
+      "title": "Chrome 版本过旧",
+      "advice": "在应用商店更新 Chrome。"
+    }
+  ]
+}
