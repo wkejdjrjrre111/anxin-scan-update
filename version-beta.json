@@ -1,10 +1,10 @@
 {
-  "versionCode": 120,
-  "versionName": "1.19Beta2",
-  "apkUrl": "https://aka.doubaocdn.com/s/TvBF2raQEP",
-  "size": 103365,
-  "sha256": "B1717FB9580206041EF8EE261A32BA61EC64CFE0E3FDA4E6134A050211AF6C34",
+  "versionCode": 121,
+  "versionName": "1.19Beta3",
+  "apkUrl": "https://aka.doubaocdn.com/s/VGoZB84DqY",
+  "size": 111557,
+  "sha256": "EE44BFEB901B490CEE8F3627C22045046418AF5603DEEC024F5FB25C9D745EC6",
   "channel": "beta",
-  "buildTime": "2026-12-06 10:12",
-  "notes": "测试版 1.19Beta2：沙箱新增「ADB 特权服务」。\n1. 沙箱与行为页新增「启动 ADB 特权服务」：用一条 ADB 命令把本应用设为设备所有者（adb shell dpm set-device-owner com.antivirus.guard/.GuardAdmin），不需要 root。\n2. 开通后隔离应用改用 setApplicationHidden：被隔离的应用从桌面隐藏、无法启动，随时在隔离区里恢复。\n3. 已启动时显示当前通道（ADB 特权 / root），可一键解除特权模式，解除时自动恢复全部被隐藏的应用。\n4. root 与 ADB 两条通道并存，优先走 ADB（不用 su 授权）。\n其余保持 1.19Beta1：云查杀、漏洞检测、后台通知、权限失效暂停、屏幕自适应。"
+  "buildTime": "2026-12-06 10:02",
+  "notes": "测试版 1.19Beta3：新增「无线调试检测」页（只读）。\n1. 设置里新增入口，沙箱页底部也有链接：进来自动检测一次。\n2. 读系统设置显示「无线调试」「USB 调试」开关状态，读不到时如实显示读不到。\n3. 用 mDNS 发现 _adb-tls-connect._tcp 与 _adb-tls-pairing._tcp 服务，列出 ip:port 并对每个端口做 900ms TCP 连通性探测。\n4. 检测 Shizuku 是否安装，可一键打开它自己的界面。\n5. 可一键跳转开发者选项。\n6. 本页只做检测：不配对、不连 adbd、不发握手包、不画假进度，页内直接说明想要 ADB 权限该走哪条路。\n其余保持 1.19Beta2：ADB 特权服务（设备所有者）、云查杀、漏洞检测、后台通知、权限失效暂停、屏幕自适应。"
 }
