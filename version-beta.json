@@ -1,10 +1,10 @@
 {
-  "versionCode": 121,
-  "versionName": "1.19Beta3",
-  "apkUrl": "https://aka.doubaocdn.com/s/VGoZB84DqY",
+  "versionCode": 122,
+  "versionName": "1.19",
+  "apkUrl": "https://aka.doubaocdn.com/s/Uein2vMoqO",
   "size": 111557,
-  "sha256": "EE44BFEB901B490CEE8F3627C22045046418AF5603DEEC024F5FB25C9D745EC6",
+  "sha256": "F17B4566E65E3099E5063973DEA4D3CF38A9CF5DA1B94AB9EAA784D5F5062963",
   "channel": "beta",
-  "buildTime": "2026-12-06 10:02",
-  "notes": "测试版 1.19Beta3：新增「无线调试检测」页（只读）。\n1. 设置里新增入口，沙箱页底部也有链接：进来自动检测一次。\n2. 读系统设置显示「无线调试」「USB 调试」开关状态，读不到时如实显示读不到。\n3. 用 mDNS 发现 _adb-tls-connect._tcp 与 _adb-tls-pairing._tcp 服务，列出 ip:port 并对每个端口做 900ms TCP 连通性探测。\n4. 检测 Shizuku 是否安装，可一键打开它自己的界面。\n5. 可一键跳转开发者选项。\n6. 本页只做检测：不配对、不连 adbd、不发握手包、不画假进度，页内直接说明想要 ADB 权限该走哪条路。\n其余保持 1.19Beta2：ADB 特权服务（设备所有者）、云查杀、漏洞检测、后台通知、权限失效暂停、屏幕自适应。"
+  "buildTime": "2026-12-06 10:40",
+  "notes": "1.19 正式版已发布，测试版通道同步到同一份包（versionCode 122）。\n本版重点修 BUG：云查杀 beta 清单缺失导致一直不通（已加回落正式库）、扫描评分重复累加、权限暂停后不再轮询、更新包不校验 sha256、发现新版本自动下载、后台误判、root 只看 stdout、解除设备所有者顺序错误。\n功能与 1.19 正式版一致：云查杀、漏洞提醒、沙箱与行为（ADB 特权服务/root）、无线调试检测、后台通知、屏幕自适应。"
 }
