@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "version": 1,
+  "updatedAt": "2026-12-06",
+  "count": 3,
+  "hashes": [
+    {"h":"f7b862744b8fa19d84fecf92e7fb213fe42c4d38efd4cf56750f50e3151562b0","v":0,"n":"安心查杀 1.17Beta1 官方包"},
+    {"h":"4ab0484e73522402379f0ef86447e18cfbefb991d508fef443c3890af8024865","v":0,"n":"安心查杀 1.18 官方包"},
+    {"h":"63dd71508a5bb5ce942eeec287486fee9adec8cb9ead9ad16ab72eecd8e3b456","v":0,"n":"安心查杀 1.19Beta1 官方包"}
+  ]
+}
