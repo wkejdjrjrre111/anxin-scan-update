@@ -1,0 +1,884 @@
+{
+  "schema": 1,
+  "rules": [
+    {
+      "id": "RISK-DYNLOAD",
+      "label": "动态加载外部代码",
+      "family": "",
+      "focus": "",
+      "weight": 2,
+      "strong": false,
+      "anyOf": [
+        "DexClassLoader",
+        "InMemoryDexClassLoader"
+      ]
+    },
+    {
+      "id": "RISK-REFLECT",
+      "label": "反射调用隐藏接口",
+      "family": "",
+      "focus": "",
+      "weight": 1,
+      "strong": false,
+      "anyOf": [
+        "getDeclaredMethod",
+        "setAccessible"
+      ]
+    },
+    {
+      "id": "RISK-SMS",
+      "label": "发送短信能力",
+      "family": "",
+      "focus": "",
+      "weight": 2,
+      "strong": false,
+      "anyOf": [
+        "SmsManager",
+        "sendTextMessage"
+      ]
+    },
+    {
+      "id": "RISK-ACCESSIBILITY",
+      "label": "无障碍服务代码",
+      "family": "",
+      "focus": "",
+      "weight": 2,
+      "strong": false,
+      "anyOf": [
+        "AccessibilityService"
+      ]
+    },
+    {
+      "id": "RISK-HIDE-ICON",
+      "label": "可隐藏应用图标",
+      "family": "",
+      "focus": "",
+      "weight": 2,
+      "strong": false,
+      "anyOf": [
+        "setComponentEnabledSetting"
+      ]
+    },
+    {
+      "id": "RISK-INSTALL",
+      "label": "静默安装/应用安装器",
+      "family": "",
+      "focus": "",
+      "weight": 2,
+      "strong": false,
+      "anyOf": [
+        "PackageInstaller"
+      ]
+    },
+    {
+      "id": "RISK-DEVICE-ID",
+      "label": "读取设备标识",
+      "family": "",
+      "focus": "",
+      "weight": 1,
+      "strong": false,
+      "anyOf": [
+        "getDeviceId",
+        "getImei"
+      ]
+    },
+    {
+      "id": "RISK-CLIPBOARD",
+      "label": "读取剪贴板",
+      "family": "",
+      "focus": "",
+      "weight": 2,
+      "strong": false,
+      "anyOf": [
+        "getPrimaryClip"
+      ]
+    },
+    {
+      "id": "RISK-SCREENCAP",
+      "label": "屏幕录制/截屏能力",
+      "family": "",
+      "focus": "",
+      "weight": 2,
+      "strong": false,
+      "anyOf": [
+        "MediaProjection",
+        "createVirtualDisplay"
+      ]
+    },
+    {
+      "id": "RISK-EXEC",
+      "label": "执行外部进程",
+      "family": "",
+      "focus": "",
+      "weight": 1,
+      "strong": false,
+      "anyOf": [
+        "Runtime;->exec",
+        "Ljava/lang/ProcessBuilder;->start"
+      ]
+    },
+    {
+      "id": "RISK-ROOT-TOOL",
+      "label": "含 root 工具链痕迹",
+      "family": "",
+      "focus": "",
+      "weight": 2,
+      "strong": false,
+      "anyOf": [
+        "/system/xbin/su",
+        "/system/bin/su",
+        "busybox"
+      ]
+    },
+    {
+      "id": "RISK-WEBSOCKET",
+      "label": "使用 WebSocket 长连接",
+      "family": "",
+      "focus": "",
+      "weight": 1,
+      "strong": false,
+      "anyOf": [
+        "okhttp3/WebSocketListener"
+      ]
+    },
+    {
+      "id": "RISK-RAW-SOCKET",
+      "label": "使用原始 Socket 通信",
+      "family": "",
+      "focus": "",
+      "weight": 1,
+      "strong": false,
+      "anyOf": [
+        "Ljava/net/Socket;"
+      ]
+    },
+    {
+      "id": "RISK-KEYLOG",
+      "label": "无障碍事件监听键盘输入",
+      "family": "",
+      "focus": "",
+      "weight": 2,
+      "strong": false,
+      "anyOf": [
+        "TYPE_VIEW_TEXT_CHANGED",
+        "AccessibilityEvent"
+      ]
+    },
+    {
+      "id": "RISK-WEBVIEW-JS",
+      "label": "WebView 暴露 JS 桥",
+      "family": "",
+      "focus": "",
+      "weight": 1,
+      "strong": false,
+      "anyOf": [
+        "addJavascriptInterface"
+      ]
+    },
+    {
+      "id": "C2-WS-EXEC",
+      "label": "WebSocket 接收指令并执行命令",
+      "family": "",
+      "focus": "c2",
+      "weight": 2,
+      "strong": false,
+      "allOf": [
+        "okhttp3/WebSocketListener",
+        "onMessage",
+        "Runtime;->exec"
+      ]
+    },
+    {
+      "id": "C2-WS-DEX",
+      "label": "WebSocket 下发并动态加载代码",
+      "family": "",
+      "focus": "c2",
+      "weight": 2,
+      "strong": false,
+      "allOf": [
+        "okhttp3/WebSocketListener",
+        "onMessage",
+        "DexClassLoader"
+      ]
+    },
+    {
+      "id": "C2-WS-PB",
+      "label": "WebSocket 接收指令并拉起进程",
+      "family": "",
+      "focus": "c2",
+      "weight": 2,
+      "strong": false,
+      "allOf": [
+        "okhttp3/WebSocketListener",
+        "onMessage",
+        "Ljava/lang/ProcessBuilder;->start"
+      ]
+    },
+    {
+      "id": "C2-WS-SMS",
+      "label": "WebSocket 远程下发短信指令",
+      "family": "",
+      "focus": "c2",
+      "weight": 2,
+      "strong": false,
+      "allOf": [
+        "okhttp3/WebSocketListener",
+        "onMessage",
+        "SmsManager",
+        "sendTextMessage"
+      ]
+    },
+    {
+      "id": "C2-WS-HIDE",
+      "label": "WebSocket 远程隐藏应用图标",
+      "family": "",
+      "focus": "c2",
+      "weight": 2,
+      "strong": false,
+      "allOf": [
+        "okhttp3/WebSocketListener",
+        "onMessage",
+        "setComponentEnabledSetting"
+      ]
+    },
+    {
+      "id": "C2-SOCKET-EXEC",
+      "label": "Socket 读取 C2 指令并执行",
+      "family": "",
+      "focus": "c2",
+      "weight": 2,
+      "strong": false,
+      "allOf": [
+        "Ljava/net/Socket;",
+        "getInputStream",
+        "readLine",
+        "Runtime;->exec"
+      ]
+    },
+    {
+      "id": "C2-SOCKET-PB",
+      "label": "Socket 读取 C2 指令并拉起进程",
+      "family": "",
+      "focus": "c2",
+      "weight": 2,
+      "strong": false,
+      "allOf": [
+        "Ljava/net/Socket;",
+        "getInputStream",
+        "Ljava/lang/ProcessBuilder;->start"
+      ]
+    },
+    {
+      "id": "C2-SOCKET-SMS",
+      "label": "Socket 接收指令并回传短信",
+      "family": "",
+      "focus": "c2",
+      "weight": 2,
+      "strong": false,
+      "allOf": [
+        "Ljava/net/Socket;",
+        "getOutputStream",
+        "SmsManager",
+        "sendTextMessage"
+      ]
+    },
+    {
+      "id": "C2-SOCKET-CLIP",
+      "label": "Socket 接收指令并窃取剪贴板",
+      "family": "",
+      "focus": "c2",
+      "weight": 2,
+      "strong": false,
+      "allOf": [
+        "Ljava/net/Socket;",
+        "getInputStream",
+        "getPrimaryClip"
+      ]
+    },
+    {
+      "id": "C2-SOCKET-ROOT",
+      "label": "Socket 接收指令并执行 root 命令",
+      "family": "",
+      "focus": "c2",
+      "weight": 3,
+      "strong": false,
+      "allOf": [
+        "Ljava/net/Socket;",
+        "getInputStream",
+        "/system/xbin/su",
+        "Runtime;->exec"
+      ]
+    },
+    {
+      "id": "ANTI-DEBUG",
+      "label": "调试器检测（TracerPid / isDebuggerConnected）",
+      "family": "",
+      "focus": "anti_analysis",
+      "weight": 2,
+      "strong": false,
+      "allOf": [
+        "TracerPid",
+        "/proc/self/status",
+        "isDebuggerConnected"
+      ]
+    },
+    {
+      "id": "ANTI-FRIDA",
+      "label": "Frida 注入框架检测或特征",
+      "family": "",
+      "focus": "anti_analysis",
+      "weight": 3,
+      "strong": false,
+      "anyOf": [
+        "frida-server",
+        "frida-agent",
+        "gum-js-loop",
+        "re.frida.server"
+      ]
+    },
+    {
+      "id": "ANTI-XPOSED",
+      "label": "Xposed / LSPosed 框架检测特征",
+      "family": "",
+      "focus": "anti_analysis",
+      "weight": 2,
+      "strong": false,
+      "anyOf": [
+        "de.robv.android.xposed.XposedBridge",
+        "LSPosed",
+        "EdXposed"
+      ]
+    },
+    {
+      "id": "ANTI-EMU",
+      "label": "模拟器环境检测特征",
+      "family": "",
+      "focus": "anti_analysis",
+      "weight": 1,
+      "strong": false,
+      "anyOf": [
+        "ro.kernel.qemu",
+        "init.svc.goldfish",
+        "generic_x86"
+      ]
+    },
+    {
+      "id": "ANTI-PTRACE",
+      "label": "ptrace 反调试代码",
+      "family": "",
+      "focus": "anti_analysis",
+      "weight": 2,
+      "strong": false,
+      "allOf": [
+        "ptrace",
+        "PTRACE_ATTACH",
+        "/proc/self/task"
+      ]
+    },
+    {
+      "id": "ANTI-PACKER",
+      "label": "加壳/动态加载反分析组合",
+      "family": "",
+      "focus": "anti_analysis",
+      "weight": 2,
+      "strong": false,
+      "allOf": [
+        "DexClassLoader",
+        "InMemoryDexClassLoader",
+        "loadDex"
+      ]
+    },
+    {
+      "id": "ANTI-MAGISK",
+      "label": "Magisk / SuperSU 隐藏检测",
+      "family": "",
+      "focus": "anti_analysis",
+      "weight": 2,
+      "strong": false,
+      "allOf": [
+        "magisk",
+        "supersu",
+        "/proc/self/mountinfo"
+      ]
+    },
+    {
+      "id": "ANTI-HIDEAPI",
+      "label": "隐藏 API 绕过/豁免",
+      "family": "",
+      "focus": "anti_analysis",
+      "weight": 1,
+      "strong": false,
+      "allOf": [
+        "setHiddenApiExemptions",
+        "VMRuntime",
+        "hidden_api"
+      ]
+    },
+    {
+      "id": "KILL-UNINSTALL",
+      "label": "设备管理器拦截卸载",
+      "family": "",
+      "focus": "anti_kill",
+      "weight": 3,
+      "strong": false,
+      "allOf": [
+        "DeviceAdminReceiver",
+        "onDisableRequested",
+        "PACKAGE_REMOVED"
+      ]
+    },
+    {
+      "id": "KILL-PM-DISABLE",
+      "label": "调用 pm disable-user 停用组件",
+      "family": "",
+      "focus": "anti_kill",
+      "weight": 3,
+      "strong": false,
+      "allOf": [
+        "pm disable-user",
+        "DevicePolicyManager",
+        "device_policy"
+      ]
+    },
+    {
+      "id": "KILL-ACCESSIBILITY",
+      "label": "写回启用无障碍服务",
+      "family": "",
+      "focus": "anti_kill",
+      "weight": 2,
+      "strong": false,
+      "allOf": [
+        "ENABLED_ACCESSIBILITY_SERVICES",
+        "AccessibilityService",
+        "Settings$Secure"
+      ]
+    },
+    {
+      "id": "KILL-HIDE-ICON",
+      "label": "隐藏桌面图标防卸载",
+      "family": "",
+      "focus": "anti_kill",
+      "weight": 2,
+      "strong": false,
+      "allOf": [
+        "setComponentEnabledSetting",
+        "DONT_KILL_APP",
+        "LAUNCHER"
+      ]
+    },
+    {
+      "id": "KILL-WATCHDOG",
+      "label": "多路保活/开机自启组合",
+      "family": "",
+      "focus": "anti_kill",
+      "weight": 1,
+      "strong": false,
+      "allOf": [
+        "AlarmManager",
+        "START_STICKY",
+        "BOOT_COMPLETED"
+      ]
+    },
+    {
+      "id": "KILL-ADB-DISABLE",
+      "label": "关闭 USB/无线调试与安全设置",
+      "family": "",
+      "focus": "anti_kill",
+      "weight": 2,
+      "strong": false,
+      "allOf": [
+        "adb_enabled",
+        "WRITE_SECURE_SETTINGS",
+        "Settings$Global"
+      ]
+    },
+    {
+      "id": "ORCASpy-DXS",
+      "label": "包含 ORCASpy 远控核心 libdxs.so",
+      "family": "orcaspy",
+      "focus": "",
+      "weight": 10,
+      "strong": true,
+      "anyOf": [
+        "libdxs.so"
+      ]
+    },
+    {
+      "id": "ORCASpy-PKG",
+      "label": "匹配 Antiy 披露的 ORCASpy 投放器/远控主体包名",
+      "family": "orcaspy",
+      "focus": "",
+      "weight": 10,
+      "strong": true,
+      "anyOf": [
+        "org.link.good.time",
+        "org.nova.work.time",
+        "org.work.nova.time",
+        "com.tree.good.good",
+        "org.love.safe.good",
+        "com.gold.wave.spot",
+        "com.clear.simple.tree",
+        "com.clean.hope.secure",
+        "com.fresh.node.trend",
+        "com.tune.zero.green",
+        "com.smart.zero.view"
+      ]
+    },
+    {
+      "id": "ORCASpy-SIGPATCH",
+      "label": "包含 ORCASpy 签名块随机化 SigPatch 代码特征",
+      "family": "orcaspy",
+      "focus": "",
+      "weight": 10,
+      "strong": true,
+      "allOf": [
+        "SigPatch",
+        "Injected random bytes into signing block"
+      ]
+    },
+    {
+      "id": "ORCASpy-BLOCKVPN",
+      "label": "包含 BlockVpn 仅隔离系统安全组件的本地 VPN 特征",
+      "family": "orcaspy",
+      "focus": "",
+      "weight": 10,
+      "strong": true,
+      "allOf": [
+        "BlockVpn",
+        "com.google.android.gms",
+        "com.android.vending",
+        "10.99.0.1"
+      ]
+    },
+    {
+      "id": "ORCASpy-ARTIFACT",
+      "label": "包含 ORCASpy /data/local/tmp 落地物文件名",
+      "family": "orcaspy",
+      "focus": "",
+      "weight": 10,
+      "strong": true,
+      "anyOf": [
+        "dxs-boot.sh",
+        "app_setup_done.json",
+        "sensitive_apps.json",
+        "dxs.port",
+        "dxs.log.1"
+      ]
+    },
+    {
+      "id": "ORCASpy-PUSH",
+      "label": "包含 ORCASpy 固定推送工程/发送方标识",
+      "family": "orcaspy",
+      "focus": "",
+      "weight": 10,
+      "strong": true,
+      "anyOf": [
+        "myapp-b7caf",
+        "722516999427"
+      ]
+    },
+    {
+      "id": "ORCASpy-DOMAIN",
+      "label": "包含 ORCASpy C2 主控域名",
+      "family": "orcaspy",
+      "focus": "",
+      "weight": 10,
+      "strong": true,
+      "anyOf": [
+        "redbul1001.xyz"
+      ]
+    },
+    {
+      "id": "ORCASpy-LOCAL",
+      "label": "包含 ORCASpy 本地控制口与屏幕投送组件特征",
+      "family": "orcaspy",
+      "focus": "",
+      "weight": 10,
+      "strong": true,
+      "allOf": [
+        "127.0.0.1:7400",
+        "minicap",
+        "minitouch"
+      ]
+    },
+    {
+      "id": "ORCASpy-SECOND",
+      "label": "包含 ORCASpy 二级载荷/RatHat 安装或开机脚本命令特征",
+      "family": "orcaspy",
+      "focus": "",
+      "weight": 8,
+      "strong": true,
+      "anyOf": [
+        "installRatHat",
+        "updateRatHat",
+        "generateBootScript"
+      ]
+    },
+    {
+      "id": "ORCASpy-PERM-AUTO",
+      "label": "包含 ORCASpy 无障碍/调试/隐藏 API 自动化指令面",
+      "family": "orcaspy",
+      "focus": "",
+      "weight": 10,
+      "strong": true,
+      "allOf": [
+        "enableAccessibility",
+        "disableAdbInstallConfirm",
+        "setHiddenApiPolicy"
+      ]
+    },
+    {
+      "id": "ORCASpy-AUTH",
+      "label": "包含疑似 ORCASpy 鉴权组件 libnauth.so",
+      "family": "orcaspy",
+      "focus": "",
+      "weight": 3,
+      "strong": false,
+      "anyOf": [
+        "libnauth.so"
+      ]
+    },
+    {
+      "id": "ORCASpy-VIRT",
+      "label": "包含疑似 ORCASpy 代码虚拟化运行时组件",
+      "family": "orcaspy",
+      "focus": "",
+      "weight": 2,
+      "strong": false,
+      "anyOf": [
+        "libnmmmp.so",
+        "libnmmvm.so"
+      ]
+    },
+    {
+      "id": "ORCASpy-BEH",
+      "label": "行为组合接近 ORCASpy 远控主体",
+      "family": "orcaspy",
+      "focus": "",
+      "weight": 3,
+      "strong": false,
+      "allOf": [
+        "AccessibilityService",
+        "SmsManager",
+        "getPrimaryClip",
+        "DevicePolicyManager"
+      ]
+    },
+    {
+      "id": "ORCASpy-KEYS",
+      "label": "包含 ORCASpy 远控指令（读取短信/锁屏凭据/投屏）",
+      "family": "orcaspy",
+      "focus": "",
+      "weight": 3,
+      "strong": false,
+      "allOf": [
+        "syncLockCipher",
+        "getSmsMessages",
+        "minicap/stream"
+      ]
+    },
+    {
+      "id": "GhostBroker-MARK",
+      "label": "包含 GhostBroker 家族标识",
+      "family": "ghostbroker",
+      "focus": "",
+      "weight": 3,
+      "strong": false,
+      "anyOf": [
+        "GhostBroker",
+        "ghostbroker"
+      ]
+    },
+    {
+      "id": "GhostBroker-BEH",
+      "label": "行为组合接近 GhostBroker",
+      "family": "ghostbroker",
+      "focus": "",
+      "weight": 3,
+      "strong": false,
+      "allOf": [
+        "setComponentEnabledSetting",
+        "DexClassLoader",
+        "okhttp3/WebSocketListener"
+      ]
+    },
+    {
+      "id": "Keenadu-MARK",
+      "label": "包含 Keenadu 家族标识",
+      "family": "keenadu",
+      "focus": "",
+      "weight": 3,
+      "strong": false,
+      "anyOf": [
+        "Keenadu",
+        "keenadu"
+      ]
+    },
+    {
+      "id": "Keenadu-BEH",
+      "label": "行为组合接近 Keenadu",
+      "family": "keenadu",
+      "focus": "",
+      "weight": 3,
+      "strong": false,
+      "allOf": [
+        "setComponentEnabledSetting",
+        "PackageInstaller",
+        "AccessibilityService"
+      ]
+    },
+    {
+      "id": "Triada-MARK",
+      "label": "包含 Triada 家族标识",
+      "family": "triada",
+      "focus": "",
+      "weight": 3,
+      "strong": false,
+      "anyOf": [
+        "Triada",
+        "triada"
+      ]
+    },
+    {
+      "id": "Triada-BEH",
+      "label": "行为组合接近 Triada",
+      "family": "triada",
+      "focus": "",
+      "weight": 3,
+      "strong": false,
+      "allOf": [
+        "DexClassLoader",
+        "Runtime;->exec",
+        "/system/bin/su"
+      ]
+    },
+    {
+      "id": "RatHat-MARK",
+      "label": "包含 RatHat 家族标识",
+      "family": "rathat",
+      "focus": "",
+      "weight": 3,
+      "strong": false,
+      "anyOf": [
+        "RatHat",
+        "rathat"
+      ]
+    },
+    {
+      "id": "RatHat-BEH",
+      "label": "行为组合接近 RatHat",
+      "family": "rathat",
+      "focus": "",
+      "weight": 3,
+      "strong": false,
+      "allOf": [
+        "Ljava/net/Socket;",
+        "getInputStream",
+        "readLine",
+        "Ljava/lang/ProcessBuilder;->start"
+      ]
+    },
+    {
+      "id": "MidnightMimosa-MARK",
+      "label": "包含 Midnight Mimosa 家族标识",
+      "family": "midnightmimosa",
+      "focus": "",
+      "weight": 3,
+      "strong": false,
+      "anyOf": [
+        "Midnight Mimosa",
+        "MidnightMimosa"
+      ]
+    },
+    {
+      "id": "MidnightMimosa-BEH",
+      "label": "行为组合接近 Midnight Mimosa",
+      "family": "midnightmimosa",
+      "focus": "",
+      "weight": 3,
+      "strong": false,
+      "allOf": [
+        "getPrimaryClip",
+        "SmsManager",
+        "getDeviceId"
+      ]
+    },
+    {
+      "id": "GangstaRAT-MARK",
+      "label": "包含 Gangsta RAT 家族标识",
+      "family": "gangstarat",
+      "focus": "",
+      "weight": 3,
+      "strong": false,
+      "anyOf": [
+        "Gangsta RAT",
+        "GangstaRAT"
+      ]
+    },
+    {
+      "id": "GangstaRAT-BEH",
+      "label": "行为组合接近 Gangsta RAT",
+      "family": "gangstarat",
+      "focus": "",
+      "weight": 3,
+      "strong": false,
+      "allOf": [
+        "MediaProjection",
+        "SmsManager",
+        "getInputStream",
+        "getOutputStream"
+      ]
+    },
+    {
+      "id": "PromptSpy-MARK",
+      "label": "包含 PromptSpy 家族标识",
+      "family": "promptspy",
+      "focus": "",
+      "weight": 3,
+      "strong": false,
+      "anyOf": [
+        "PromptSpy",
+        "promptspy"
+      ]
+    },
+    {
+      "id": "PromptSpy-BEH",
+      "label": "行为组合接近 PromptSpy",
+      "family": "promptspy",
+      "focus": "",
+      "weight": 3,
+      "strong": false,
+      "allOf": [
+        "AccessibilityService",
+        "MediaProjection",
+        "onAccessibilityEvent"
+      ]
+    },
+    {
+      "id": "MantaxOtax-MARK",
+      "label": "包含 Mantax Otax 家族标识",
+      "family": "mantaxotax",
+      "focus": "",
+      "weight": 3,
+      "strong": false,
+      "anyOf": [
+        "Mantax Otax",
+        "MantaxOtax"
+      ]
+    },
+    {
+      "id": "MantaxOtax-BEH",
+      "label": "行为组合接近 Mantax Otax",
+      "family": "mantaxotax",
+      "focus": "",
+      "weight": 3,
+      "strong": false,
+      "allOf": [
+        "Lokhttp3/OkHttpClient;",
+        "DexClassLoader",
+        "getDeviceId",
+        "getOutputStream"
+      ]
+    }
+  ]
+}

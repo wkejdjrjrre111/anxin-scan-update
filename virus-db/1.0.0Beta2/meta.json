@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "versionCode": 100002,
+  "versionName": "1.0.0Beta2",
+  "updatedAt": "2026-12-26",
+  "notes": "病毒库 1.0.0Beta2：新增反分析/反查杀代码特征；依据安天移动安全 2026-12-04 报告新增 ORCASpy 双包远控木马特征（libdxs.so、SigPatch、BlockVpn、/data/local/tmp 落地物、C2 域名与指令面等）；C2 通用组合改为疑似提示，避免大厂 SDK 误报。",
+  "focus": [
+    {
+      "id": "c2",
+      "name": "连接 C2 服务器接收攻击者指令",
+      "desc": "重点检查 WebSocket / Socket 长连接、心跳保活、接收服务器下发指令并执行命令或动态加载代码的实现。",
+      "enabled": true
+    },
+    {
+      "id": "anti_analysis",
+      "name": "反分析与反调试代码",
+      "desc": "检查 Frida/Xposed 检测、调试器检测、ptrace、Magisk/root 隐藏与反模拟器等对抗分析代码。",
+      "enabled": true
+    },
+    {
+      "id": "anti_kill",
+      "name": "反查杀与反卸载持久化",
+      "desc": "检查阻止卸载、禁用设备管理器、隐藏图标、滥用无障碍与设备所有者、关闭调试/安全设置等代码。",
+      "enabled": true
+    }
+  ]
+}
