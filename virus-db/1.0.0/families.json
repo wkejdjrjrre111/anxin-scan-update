@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "families": [
+    {
+      "id": "orcaspy",
+      "name": "ORCASpy",
+      "severity": 3,
+      "desc": "安卓远控木马家族：母子双包投放、无图标驻留，滥用本地 VPN 隔离系统安全组件，Go 原生引擎支持屏幕操控、凭据窃取与二级载荷。"
+    },
+    {
+      "id": "ghostbroker",
+      "name": "GhostBroker",
+      "severity": 3,
+      "desc": "安卓远控/加载器家族，常见于仿冒应用与静默下发。"
+    },
+    {
+      "id": "keenadu",
+      "name": "Keenadu",
+      "severity": 3,
+      "desc": "安卓风险软件家族，常见隐藏图标与后台活动。"
+    },
+    {
+      "id": "triada",
+      "name": "Triada",
+      "severity": 3,
+      "desc": "安卓木马家族，常见动态加载与提权模块。"
+    },
+    {
+      "id": "rathat",
+      "name": "RatHat",
+      "severity": 3,
+      "desc": "安卓远控木马，常见 C2 长连接与指令执行。"
+    },
+    {
+      "id": "midnightmimosa",
+      "name": "Midnight Mimosa",
+      "severity": 3,
+      "desc": "安卓间谍软件家族，常见剪贴板、短信与设备信息窃取。"
+    },
+    {
+      "id": "gangstarat",
+      "name": "Gangsta RAT",
+      "severity": 3,
+      "desc": "安卓远控木马，常见屏幕、文件与短信远控。"
+    },
+    {
+      "id": "promptspy",
+      "name": "PromptSpy",
+      "severity": 3,
+      "desc": "安卓监控软件家族，常见无障碍读取与截屏。"
+    },
+    {
+      "id": "mantaxotax",
+      "name": "Mantax Otax",
+      "severity": 3,
+      "desc": "安卓风险软件家族，常见加载器与 C2 通信。"
+    }
+  ]
+}
