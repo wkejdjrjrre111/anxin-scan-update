@@ -3,15 +3,44 @@
   "versionCode": 100004,
   "versionName": "1.0.1",
   "updatedAt": "2027-01-01",
-  "notes": "病毒库 1.0.1（史诗级安全增强）",
-  "whitelist": [
-    {"pkg": "com.tencent.mm", "label": "微信", "signers": ["0fe4ff85c215918396dadc7cd8ce6963339af33d37751a56e54c7206b63a3c7c"]},
-    {"pkg": "com.eg.android.AlipayGphone", "label": "支付宝", "signers": []},
-    {"pkg": "com.tencent.mobileqq", "label": "QQ", "signers": []}
-  ],
+  "notes": "病毒库 1.0.1（史诗级安全增强）：病毒家族扩充到 49 个，查杀规则扩充到 224 条，新增银行覆盖、短信窃取、剪贴板劫持、无障碍键盘记录、勒索锁屏、远控 C2、挖矿与广告欺诈等大量恶意代码行为特征；写入微信、支付宝、QQ 默认应用白名单，应用启动时会把设备上已安装且签名校验通过的白名单应用加入本机应用白名单。",
   "focus": [
-    {"id": "c2", "name": "连接 C2 服务器接收攻击者指令", "desc": "重点检查 WebSocket / Socket 长连接、心跳保活、接收服务器下发指令并执行命令或动态加载代码的实现。", "enabled": true},
-    {"id": "anti_analysis", "name": "反分析与反调试代码", "desc": "检查 Frida/Xposed 检测、调试器检测、ptrace、Magisk/root 隐藏与反模拟器等对抗分析代码。", "enabled": true},
-    {"id": "anti_kill", "name": "反查杀与反卸载持久化", "desc": "检查阻止卸载、禁用设备管理器、隐藏图标、滥用无障碍与设备所有者、关闭调试/安全设置等代码。", "enabled": true}
+    {
+      "id": "c2",
+      "name": "连接 C2 服务器接收攻击者指令",
+      "desc": "重点检查 WebSocket / Socket 长连接、心跳保活、接收服务器下发指令并执行命令或动态加载代码的实现。",
+      "enabled": true
+    },
+    {
+      "id": "anti_analysis",
+      "name": "反分析与反调试代码",
+      "desc": "检查 Frida/Xposed 检测、调试器检测、ptrace、Magisk/root 隐藏与反模拟器等对抗分析代码。",
+      "enabled": true
+    },
+    {
+      "id": "anti_kill",
+      "name": "反查杀与反卸载持久化",
+      "desc": "检查阻止卸载、禁用设备管理器、隐藏图标、滥用无障碍与设备所有者、关闭调试/安全设置等代码。",
+      "enabled": true
+    }
+  ],
+  "whitelist": [
+    {
+      "pkg": "com.tencent.mm",
+      "label": "微信",
+      "signers": [
+        "0fe4ff85c215918396dadc7cd8ce6963339af33d37751a56e54c7206b63a3c7c"
+      ]
+    },
+    {
+      "pkg": "com.eg.android.AlipayGphone",
+      "label": "支付宝",
+      "signers": []
+    },
+    {
+      "pkg": "com.tencent.mobileqq",
+      "label": "QQ",
+      "signers": []
+    }
   ]
 }
