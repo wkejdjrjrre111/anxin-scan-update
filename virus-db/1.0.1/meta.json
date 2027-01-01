@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "versionCode": 100004,
+  "versionName": "1.0.1",
+  "updatedAt": "2027-01-01",
+  "notes": "病毒库 1.0.1（史诗级安全增强）",
+  "whitelist": [
+    {"pkg": "com.tencent.mm", "label": "微信", "signers": ["0fe4ff85c215918396dadc7cd8ce6963339af33d37751a56e54c7206b63a3c7c"]},
+    {"pkg": "com.eg.android.AlipayGphone", "label": "支付宝", "signers": []},
+    {"pkg": "com.tencent.mobileqq", "label": "QQ", "signers": []}
+  ],
+  "focus": [
+    {"id": "c2", "name": "连接 C2 服务器接收攻击者指令", "desc": "重点检查 WebSocket / Socket 长连接、心跳保活、接收服务器下发指令并执行命令或动态加载代码的实现。", "enabled": true},
+    {"id": "anti_analysis", "name": "反分析与反调试代码", "desc": "检查 Frida/Xposed 检测、调试器检测、ptrace、Magisk/root 隐藏与反模拟器等对抗分析代码。", "enabled": true},
+    {"id": "anti_kill", "name": "反查杀与反卸载持久化", "desc": "检查阻止卸载、禁用设备管理器、隐藏图标、滥用无障碍与设备所有者、关闭调试/安全设置等代码。", "enabled": true}
+  ]
+}
